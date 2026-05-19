@@ -1,0 +1,222 @@
+{
+  "info": {
+    "_postman_id": "40b1abb4-195b-4edf-9dc3-92deb5c3787c",
+    "name": "login",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53918136"
+  },
+  "item": [
+    {
+      "name": "login",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"admin@mail.com\",\r\n  \"password\": \"admin123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "login"
+          ]
+        },
+        "description": "## Login\n\nAuthenticates a user with their credentials and returns a signed JWT token that can be used to access protected endpoints.\n\n---\n\n### Request Body\n\nThe request body must be sent as **raw JSON**.\n\n| Parameter  | Type   | Required | Description                        |\n|------------|--------|----------|------------------------------------|\n| `email`    | string | ✅ Yes   | The registered email of the user.  |\n| `password` | string | ✅ Yes   | The user's password.               |\n\n**Example:**\n```json\n{\n  \"email\": \"admin@mail.com\",\n  \"password\": \"admin123\"\n}\n```\n\n---\n\n### Successful Response\n\n**Status:** `200 OK`\n\n```json\n{\n  \"message\": \"Login successful\",\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\"\n}\n```\n\n| Field     | Type   | Description                                      |\n|-----------|--------|--------------------------------------------------|\n| `message` | string | Confirmation message indicating successful login.|\n| `token`   | string | A signed JWT token for authenticating future requests. |\n\n---\n\n### JWT Token Usage\n\nThe returned `token` is a **JSON Web Token (JWT)** and should be included as a **Bearer token** in the `Authorization` header for all authenticated endpoints:\n\n```\nAuthorization: Bearer <token>\n```\n\n> **Note:** The token has an expiration time. Once expired, use the `refresh-token` endpoint to obtain a new token without re-authenticating."
+      },
+      "response": []
+    },
+    {
+      "name": "me",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJhZG1pbiIsImVtYWlsIjoiYWRtaW5AbWFpbC5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NzkyMTE4NTksImV4cCI6MTc3OTIxNTQ1OX0.Hip889TXkUBMqMzK_k8OGrcmFeAzgHMKisEhYUA_24A",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/me",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "me"
+          ]
+        },
+        "description": "## Get Current User\n\nReturns the profile information of the currently authenticated user based on the JWT token provided in the Authorization header.\n\n---\n\n### Authentication\n\nThis endpoint requires a valid **Bearer token** in the `Authorization` header.\n\n| Header          | Value                        |\n|-----------------|------------------------------|\n| `Authorization` | `Bearer <your_jwt_token>`    |\n\n---\n\n### Request Body\n\nNone — this is a `GET` request and does not require a request body.\n\n---\n\n### Response\n\n**200 OK**\n\nReturns the authenticated user's data.\n\n```json\n{\n  \"message\": \"Current user data\",\n  \"user\": {\n    \"id\": 1,\n    \"username\": \"admin\",\n    \"email\": \"admin@mail.com\",\n    \"role\": \"admin\",\n    \"iat\": 1779211859,\n    \"exp\": 1779215459\n  }\n}\n```\n\n| Field              | Type    | Description                                      |\n|--------------------|---------|--------------------------------------------------|\n| `message`          | string  | A status message confirming the operation.       |\n| `user.id`          | integer | The unique ID of the authenticated user.         |\n| `user.username`    | string  | The username of the authenticated user.          |\n| `user.email`       | string  | The email address of the authenticated user.     |\n| `user.role`        | string  | The role assigned to the user (e.g. `admin`).    |\n| `user.iat`         | integer | JWT issued-at timestamp (Unix epoch).            |\n| `user.exp`         | integer | JWT expiration timestamp (Unix epoch).           |"
+      },
+      "response": []
+    },
+    {
+      "name": "update-email",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJhZG1pbiIsImVtYWlsIjoiYWRtaW5AbWFpbC5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NzkyMTE4NTksImV4cCI6MTc3OTIxNTQ1OX0.Hip889TXkUBMqMzK_k8OGrcmFeAzgHMKisEhYUA_24A",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"newEmail\": \"newadmin@mail.com\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/update-email",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "update-email"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "refresh-token",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJhZG1pbiIsImVtYWlsIjoiYWRtaW5AbWFpbC5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NzkyMTE4NTksImV4cCI6MTc3OTIxNTQ1OX0.Hip889TXkUBMqMzK_k8OGrcmFeAzgHMKisEhYUA_24A",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/refresh-token",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "refresh-token"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "users",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/users",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "update-role",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJhZG1pbiIsImVtYWlsIjoiYWRtaW5AbWFpbC5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NzkyMTE4NTksImV4cCI6MTc3OTIxNTQ1OX0.Hip889TXkUBMqMzK_k8OGrcmFeAzgHMKisEhYUA_24A",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"userId\": 2,\r\n  \"newRole\": \"admin\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/update-role",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "update-role"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete-account",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJhZG1pbiIsImVtYWlsIjoiYWRtaW5AbWFpbC5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NzkyMTE4NTksImV4cCI6MTc3OTIxNTQ1OX0.Hip889TXkUBMqMzK_k8OGrcmFeAzgHMKisEhYUA_24A",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/delete-account",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "delete-account"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
